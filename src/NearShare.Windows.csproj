@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+		<TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
 		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
 		<RootNamespace>NearShare</RootNamespace>
 		<Platforms>x86;x64;ARM64</Platforms>
@@ -40,7 +40,7 @@
 		<PackageReference Include="CommunityToolkit.Uwp.Controls.SettingsControls" Version="8.2.251219" />
 		<PackageReference Include="CommunityToolkit.Uwp.Extensions" Version="8.2.251219" />
 		<PackageReference Include="Microsoft.UI.Xaml" Version="2.8.7" />
-		<PackageReference Include="Sentry" Version="6.2.0" />
+		<PackageReference Include="Sentry" Version="7.0.0" />
 		<ProjectReference Include="..\lib\NearShare.Windows.Sender\NearShare.Windows.Sender.csproj" />
 	</ItemGroup>
 

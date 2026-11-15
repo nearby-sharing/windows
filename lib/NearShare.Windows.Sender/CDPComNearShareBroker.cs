@@ -8,13 +8,15 @@ namespace NearShare.Windows.Sender;
 
 public static class CDPComNearShareBroker
 {
-    static readonly Guid CLSID = new("96274226-3195-4cde-b0a0-0f6256c7a65a");
-
     public static unsafe ShareSenderBroker CreateNearShareSender()
     {
         // ToDo: Is ref-counting valid here?
 
-        CoCreateInstance(in CLSID, pUnkOuter: null, (CLSCTX)0x100004u, typeof(ICDPComNearShareBroker).GUID, out var pBroker).ThrowOnFailure();
+        Guid clsid = new("96274226-3195-4cde-b0a0-0f6256c7a65a");
+        Guid iid = typeof(ICDPComNearShareBroker).GUID;
+
+        void* pBroker = null;
+        CoCreateInstance(&clsid, pUnkOuter: null, (CLSCTX)0x100004u, &iid, &pBroker).ThrowOnFailure();
         try
         {
             var broker = ComInterfaceMarshaller<ICDPComNearShareBroker>.ConvertToManaged(pBroker) ?? throw new InvalidOperationException("Broker was null");
